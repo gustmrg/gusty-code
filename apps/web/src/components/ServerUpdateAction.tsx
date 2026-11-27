@@ -179,7 +179,11 @@ export function useServerUpdate() {
                   version: result.value.targetVersion,
                 }),
               )
-            : m(msg("Reconnected on t3@{version}.", { version: result.value.targetVersion })),
+            : m(
+                msg("Reconnected on @gustmrg/gusty-code@{version}.", {
+                  version: result.value.targetVersion,
+                }),
+              ),
       });
     }
     return { status: "updated" };
@@ -323,12 +327,12 @@ export function ServerUpdateAction({
         type: "success",
         title: updatesInstall ? gt("Update command copied") : gt("Relaunch command copied"),
         description: updatesInstall
-          ? gt("Run `{command}` on {serverLabel}, then restart t3 with your usual options.", {
+          ? gt("Run `{command}` on {serverLabel}, then restart gusty with your usual options.", {
               command,
               serverLabel,
             })
           : gt(
-              "Stop t3 on {serverLabel}, then relaunch with `{command}` using the same subcommand and options. This does not update an installed t3 command.",
+              "Stop gusty on {serverLabel}, then relaunch with `{command}` using the same subcommand and options. This does not update an installed gusty command.",
               { command, serverLabel },
             ),
       });
@@ -479,7 +483,11 @@ export function OutdatedServerUpdateAction({
     toastManager.add({
       type: "success",
       title: m(msg("{serverLabel} updated", { serverLabel })),
-      description: m(msg("Reconnected on t3@{version}.", { version: result.value.targetVersion })),
+      description: m(
+        msg("Reconnected on @gustmrg/gusty-code@{version}.", {
+          version: result.value.targetVersion,
+        }),
+      ),
     });
   };
   if (fromVersion !== undefined && crossesReleaseTrack(fromVersion, targetVersion)) {
