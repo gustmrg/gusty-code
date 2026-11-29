@@ -59,6 +59,7 @@ Every upstream file this repository edits is a possible conflict on every sync.
 - Put Gusty-only code in new files when possible.
 - `.github/workflows/ci.yml` and `.github/workflows/release.yml` are customized in place for Gusty Code and protected with `merge=ours` in `.gitattributes`. Unused upstream workflows are removed; keep them removed if an upstream sync reintroduces or modifies them.
 - Gusty Code releases use `gusty-vX.Y.Z` tags (never plain `vX.Y.Z`, which collides with upstream tags) or manual `workflow_dispatch` on `release.yml`. Builds are unsigned, exclude T3 Connect cloud config, and target Windows x64 (without WSL runtime), Linux x64, and macOS arm64.
+- `apps/marketing` (T3 Code's website) is removed. When a sync brings upstream changes to it, resolve the modify/delete conflict by keeping it deleted.
 - The earlier work, before the restart on `v0.1.11`, is in `archive/main-2026-10`. Recover from it selectively; do not merge it.
 
 ## A small glossary
@@ -94,7 +95,7 @@ The most common defect in this repo is a change that works on the path you teste
 - **Contracts.** Anything crossing the wire is typed in `packages/contracts`. Change the schema and the server, web, mobile, and desktop all follow.
 - **Reverse states.** If you added a way in, add the way out and the way to see it. Snooze needs unsnooze. Close needs reopen. A one-way door is a bug.
 - **Connection modes.** Local, remote/relay, and tunnel behave differently. Multi-device and multi-environment cases are real.
-- **Languages.** User-facing text ships in every locale: translate new keys in `apps/{web,mobile}/src/i18n/translations` after `vp run i18n:generate` (`vp run i18n:check` gates it) and in `apps/marketing/src/i18n`. See [Translations](docs/internals/14_i18n.md).
+- **Languages.** User-facing text ships in every locale: translate new keys in `apps/{web,mobile}/src/i18n/translations` after `vp run i18n:generate` (`vp run i18n:check` gates it). See [Translations](docs/internals/14_i18n.md).
 - **Docs.** Check whether the change makes existing guidance inaccurate. Apply the [documentation rules](#documentation) before adding anything.
 
 ## Dev servers
@@ -207,7 +208,7 @@ Architecture and its constraints: `docs/internals/01_architecture.md`. Glossary:
 ## Where code lives
 
 - `apps/server` - WebSocket, orchestration, providers, checkpointing. Effect-heavy: read [Effect services](docs/internals/02_effect-services.md) before adding server code, and `.repos/effect/LLMS.md` for the Effect library itself.
-- `apps/web` - React/Vite UI. `apps/desktop` wraps it, `apps/mobile` is React Native, `apps/marketing` is the site.
+- `apps/web` - React/Vite UI. `apps/desktop` wraps it, `apps/mobile` is React Native.
 - `packages/contracts` - Effect/Schema contracts plus small derived helpers. No heavy runtime logic.
 - `packages/shared` - shared runtime utils, subpath exports, no barrel.
 - `packages/client-runtime` - client code shared by web and mobile.

@@ -126,10 +126,6 @@
       // reports an entire component module when nothing imports it.
       "ignoreIssues": { "src/components/ui/*.tsx": ["exports", "nsExports", "duplicates"] },
     },
-    "apps/marketing": {
-      // `astro check` runs from the typecheck task in vite.config.ts, which knip does not read.
-      "ignoreDependencies": ["@astrojs/check"],
-    },
     "apps/mobile": {
       // Expo loads plugins and the fingerprint config by string; Metro embeds the browser entry in the native WebView.
       "entry": [
@@ -178,8 +174,12 @@
     },
     "packages/shared": {
       "includeEntryExports": true,
-      // Upstream's analytics read isDoNotTrackSet; Gusty Code removed them, the helper stays for syncs.
-      "ignoreIssues": { "src/otelEnvironment.ts": ["exports"] },
+      // Upstream's analytics read isDoNotTrackSet and its marketing site serves the t3.json schema;
+      // Gusty Code removed both, the helpers stay for syncs.
+      "ignoreIssues": {
+        "src/otelEnvironment.ts": ["exports"],
+        "src/t3ProjectFile.ts": ["exports"],
+      },
     },
     "packages/effect-acp": {
       "includeEntryExports": true,
